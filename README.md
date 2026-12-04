@@ -24,3 +24,7 @@ bundle exec jekyll serve
 ```
 
 Open <http://localhost:4000/fave-recipes/>.
+
+## Author
+
+Shaurita D. Hutchins | [@sdhutchins](https://github.com/sdhutchins)
