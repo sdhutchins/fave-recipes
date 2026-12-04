@@ -1,0 +1,29 @@
+---
+layout: default
+title: About
+permalink: /about/
+---
+<article class="about-content">
+  <nav class="page-navigation" aria-label="About navigation">
+    <a href="{{ '/' | relative_url }}"><span aria-hidden="true">←</span> All recipes</a>
+  </nav>
+  <header class="catalog-heading">
+    <h1>About My Favorite Recipes</h1>
+    <p>A growing collection of my favorite recipes in case I can't find them online anymore.</p>
+  </header>
+
+  <section aria-labelledby="why-plain-text">
+    <h2 id="why-plain-text">Why plain text?</h2>
+    <p>You never know how long a website will be around, but plain text files (these are hosted on GitHub) can last. Each recipe is written in Markdown, making it easy to read, edit, and keep independently of this website.</p>
+  </section>
+
+  <section aria-labelledby="recipe-sources">
+    <h2 id="recipe-sources">Where the recipes come from</h2>
+    <p>These are recipes I've tried and modified over time. I include links to the original sources so you can explore the recipes as their creators intended.</p>
+  </section>
+
+  <section aria-labelledby="collection">
+    <h2 id="collection">View in plain text</h2>
+    <p><a href="https://github.com/{{ site.repository }}">View the Markdown files on GitHub</a>.</p>
+  </section>
+</article>

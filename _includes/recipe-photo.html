@@ -1,0 +1,12 @@
+{% if include.recipe.image %}
+  <img class="recipe-photo" src="{{ include.recipe.image | relative_url }}" alt="{{ include.recipe.image_alt | default: include.recipe.title | escape }}" loading="lazy">
+{% else %}
+  <div class="recipe-photo photo-placeholder" aria-hidden="true">
+    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="7" y="9" width="34" height="30" rx="4"/>
+      <circle cx="16" cy="18" r="3"/>
+      <path d="m7 33 10-10 7 7 6-6 11 10"/>
+    </svg>
+    <span>Photo coming soon</span>
+  </div>
+{% endif %}

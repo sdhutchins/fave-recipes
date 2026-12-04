@@ -1,0 +1,23 @@
+---
+layout: default
+---
+<article class="recipe-detail">
+  <nav class="page-navigation" aria-label="Recipe navigation">
+    <a href="{{ '/' | relative_url }}"><span aria-hidden="true">←</span> All recipes</a>
+  </nav>
+  <header class="recipe-taxonomy">
+    <h1 class="recipe-title">{{ page.title | escape }}</h1>
+    <div class="recipe-summary-row">
+      {% include recipe-summary.html recipe=page %}
+    </div>
+    <p class="recipe-category">{{ page.category | escape }}</p>
+  </header>
+  {% if page.image %}
+    <div class="detail-photo">
+      {% include recipe-photo.html recipe=page %}
+    </div>
+  {% endif %}
+  <div class="recipe-content">
+    {{ content }}
+  </div>
+</article>

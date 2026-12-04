@@ -1,0 +1,6 @@
+{% if include.recipe.total_time or include.recipe.yield %}
+  {% assign short_time = include.recipe.total_time | replace: ' minutes', ' min' | replace: ' minute', ' min' | replace: ' hours', ' hr' | replace: ' hour', ' hr' %}
+  <p class="recipe-meta">
+    {% if include.recipe.total_time %}{{ short_time | escape }}{% endif %}{% if include.recipe.total_time and include.recipe.yield %} · {% endif %}{% if include.recipe.yield %}{{ include.recipe.yield | escape }}{% endif %}
+  </p>
+{% endif %}

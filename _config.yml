@@ -1,0 +1,19 @@
+title: My Favorite Recipes
+description: A personal collection of my favorite recipes.
+url: https://www.shauritahutchins.com
+baseurl: /fave-recipes
+repository: sdhutchins/fave-recipes
+markdown: kramdown
+permalink: pretty
+
+defaults:
+  - scope:
+      path: recipes
+    values:
+      layout: recipe
+
+exclude:
+  - README.md
+  - templates
+  - Gemfile
+  - Gemfile.lock

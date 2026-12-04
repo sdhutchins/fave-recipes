@@ -1,0 +1,29 @@
+---
+layout: default
+title: My Favorite Recipes
+permalink: /
+---
+{% assign recipes = site.pages | where_exp: 'recipe', 'recipe.layout == "recipe"' | sort: 'title' %}
+<section class="catalog-heading" aria-labelledby="catalog-title">
+  <h1 id="catalog-title">{{ site.title | escape }}</h1>
+  <p>Recipes I keep coming back to, with notes on what I changed.</p>
+</section>
+
+<div class="recipe-grid" id="recipe-grid">
+  {% for recipe in recipes %}
+    <article class="recipe-card">
+      <a href="{{ recipe.url | relative_url }}" class="recipe-card-link">
+        <div class="recipe-card-body">
+          <h2>{{ recipe.title | escape }}</h2>
+          {% include recipe-summary.html recipe=recipe %}
+          {% if recipe.description %}
+            <p class="recipe-description">{{ recipe.description | escape }}</p>
+          {% endif %}
+        </div>
+        {% if recipe.image %}
+          {% include recipe-photo.html recipe=recipe %}
+        {% endif %}
+      </a>
+    </article>
+  {% endfor %}
+</div>

@@ -1,0 +1,167 @@
+:root {
+  --ink: #242322;
+  --body-text: #544b46;
+  --accent: #78553b;
+  --border: #d2cbc4;
+  --control-border: #817870;
+  --surface: #ffffff;
+  --photo-surface: #eeeae5;
+  --focus: var(--accent);
+  color-scheme: light;
+  --body-font: 'Geist', system-ui, sans-serif;
+  --recipe-title-font: 'Newsreader', Georgia, serif;
+  --content-width: 44rem;
+  --title-size: 1rem;
+  --section-gap: 2rem;
+  --metadata-size: 0.875rem;
+  --interaction-duration: 140ms;
+  font-family: var(--body-font);
+  font-size: 16px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-padding-top: 1rem; }
+body { display: flex; flex-direction: column; min-height: 100vh; margin: 0; background: var(--surface); color: var(--body-text); line-height: 1.5; }
+[hidden] { display: none !important; }
+a { color: var(--body-text); }
+a:hover { color: var(--accent); }
+button, input, select { font: inherit; color: inherit; }
+button, select { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+.skip-link { position: absolute; top: 0.5rem; left: 0.5rem; padding: 0.6rem 1rem; background: white; z-index: 20; transform: translateY(-160%); }
+.skip-link:focus { transform: none; }
+
+/* The notebook starts with its content instead of a separate masthead. */
+.site-main, .site-footer { width: min(calc(100% - 3rem), var(--content-width)); margin-inline: auto; }
+.site-main { flex: 1; padding: 2.5rem 0 4rem; }
+/* The introduction is part of the reading rhythm, not a promotional banner. */
+.catalog-heading { padding-block: 2rem 2.25rem; }
+.catalog-heading h1 { color: var(--ink); font-size: var(--title-size); line-height: 1.4; font-weight: 500; margin: 0; }
+.catalog-heading p { margin: 0.75rem 0 0; max-width: 36rem; }
+
+/* Give each entry a title and supporting line; whitespace separates entries without card chrome. */
+.recipe-grid { display: grid; gap: 1.25rem; margin-top: 2rem; }
+.recipe-card { min-width: 0; }
+.recipe-card-link:is(:hover, :focus-visible) h2 { text-decoration-color: var(--accent); text-underline-offset: 0.3em; }
+.recipe-card-link { display: flex; align-items: center; gap: 1rem; min-height: 44px; text-decoration: none; }
+.recipe-card-link .recipe-photo { width: 4rem; flex-shrink: 0; }
+.recipe-photo { width: 100%; aspect-ratio: 1 / 1; display: block; object-fit: cover; background: var(--photo-surface); }
+.photo-placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.35rem; color: var(--accent); }
+.photo-placeholder svg { width: 2.6rem; height: 2.6rem; }
+.photo-placeholder span { font-size: 0.875rem; }
+.recipe-card-body { min-width: 0; flex: 1; }
+.recipe-category {
+  display: inline-block;
+  align-self: flex-start;
+  margin: 0 0 0.35rem;
+  color: var(--accent);
+  font-size: var(--metadata-size);
+  font-weight: 400;
+}
+.recipe-card h2 {
+  font-family: var(--recipe-title-font);
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--ink);
+  margin: 0;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color var(--interaction-duration) ease, text-underline-offset var(--interaction-duration) ease;
+}
+.recipe-meta { margin: 0.15rem 0 0; font-size: var(--metadata-size); }
+.recipe-description { margin: 0.15rem 0 0; font-size: var(--metadata-size); line-height: 1.5; }
+/* Keep taxonomy below the title; quiet, shared labels let readers browse related recipes. */
+.recipe-taxonomy { margin-bottom: 1.5rem; }
+.recipe-title {
+  color: var(--ink);
+  font-family: var(--recipe-title-font);
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 0 0 0.75rem;
+}
+.recipe-summary-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin-bottom: 0.75rem;
+}
+.recipe-summary-row .recipe-meta { margin: 0; }
+.recipe-taxonomy .recipe-category { margin: 0 0 0.25rem; }
+.recipe-content > h2:first-child { margin-top: 0; }
+/* Keep the footer in the reading column and separate it with whitespace, not a new navigation bar. */
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  padding-bottom: 2rem;
+  font-size: var(--metadata-size);
+}
+.site-footer a { color: var(--body-text); text-decoration: none; transition: color var(--interaction-duration) ease; }
+.site-footer a:is(:hover, :focus-visible) { color: var(--accent); }
+
+.recipe-detail { max-width: var(--content-width); margin-inline: auto; }
+.page-navigation { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; margin-bottom: 1.25rem; font-size: var(--metadata-size); }
+.page-navigation a { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 44px; }
+.page-navigation a {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+  transition: color var(--interaction-duration) ease, text-decoration-color var(--interaction-duration) ease;
+}
+.page-navigation a:is(:hover, :focus-visible) {
+  color: var(--ink);
+  text-decoration-color: var(--body-text);
+}
+.detail-photo { width: 100%; max-width: 18rem; margin: 0 0 1.5rem; }
+/* Space, rather than rules, separates recipe sections. */
+.recipe-content h2 { color: var(--ink); font-size: 1rem; font-weight: 500; line-height: 1.5; margin: var(--section-gap) 0 0.6rem; }
+/* Mark the single Notes section with a decorative lightbulb icon. */
+.recipe-content h2#notes { display: flex; align-items: center; gap: 0.375rem; }
+.recipe-content h2#notes::before {
+  content: '';
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  background-color: var(--accent);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 19h6 M10 22h4 M9 16c0-2-4-4-4-8a7 7 0 0 1 14 0c0 4-4 6-4 8z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.recipe-content h3 { color: var(--ink); font-size: 1rem; font-weight: 500; margin: 1.25rem 0 0.5rem; }
+.recipe-content strong { color: var(--ink); font-weight: 500; }
+.recipe-content p { margin: 0.75rem 0; }
+.recipe-content ul, .recipe-content ol { padding-left: 1.5rem; }
+.recipe-content li + li { margin-top: 0.5rem; }
+.recipe-content a { text-decoration-color: var(--accent); text-underline-offset: 0.18em; overflow-wrap: anywhere; }
+
+/* About uses the same reading grid, with paragraph-sized section headings. */
+.about-content { max-width: var(--content-width); }
+.about-content .catalog-heading { padding-top: 0; }
+.about-content section + section { margin-top: 1.75rem; }
+.about-content h2 {
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 500;
+  margin: 0 0 0.25rem;
+}
+.about-content section p { margin: 0; }
+.about-content a { text-underline-offset: 0.2em; }
+
+@media (max-width: 560px) {
+  .site-main, .site-footer { width: calc(100% - 2rem); }
+  .site-main { padding-top: 1.5rem; }
+  .catalog-heading { padding-block: 1.5rem 2rem; }
+  .recipe-title { font-size: 1.75rem; }
+}
+/* Respect reduced-motion preferences, even for small interaction transitions. */
+@media (prefers-reduced-motion: reduce) {
+  :root { --interaction-duration: 0ms; }
+}
