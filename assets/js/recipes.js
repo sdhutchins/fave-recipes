@@ -1,3 +1,9 @@
+const printButton = document.querySelector('#print-recipe');
+if (printButton) {
+  printButton.hidden = false;
+  printButton.addEventListener('click', () => window.print());
+}
+
 const searchInput = document.querySelector('#recipe-search');
 const categoryFilter = document.querySelector('#category-filter');
 const tagFilter = document.querySelector('#tag-filter');

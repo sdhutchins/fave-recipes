@@ -113,6 +113,7 @@ button, select { cursor: pointer; }
   line-height: 1.2;
   margin: 0 0 0.75rem;
 }
+/* Printing is a recipe utility, not a navigation destination. */
 .recipe-summary-row {
   display: flex;
   flex-wrap: wrap;
@@ -122,6 +123,7 @@ button, select { cursor: pointer; }
   margin-bottom: 0.75rem;
 }
 .recipe-summary-row .recipe-meta { margin: 0; }
+.recipe-summary-row .print-button { margin-left: auto; }
 .recipe-taxonomy .recipe-category { margin: 0 0 0.25rem; }
 .recipe-content > h2:first-child { margin-top: 0; }
 .recipe-tag-list {
@@ -180,6 +182,23 @@ button, select { cursor: pointer; }
   color: var(--ink);
   text-decoration-color: var(--body-text);
 }
+.print-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  color: var(--ink);
+  border: 1px solid var(--control-border);
+  border-radius: 0.375rem;
+  background: var(--surface);
+  font-size: var(--metadata-size);
+  transition: background-color var(--interaction-duration) ease, border-color var(--interaction-duration) ease;
+}
+.print-button:is(:hover, :focus-visible) {
+  background-color: var(--photo-surface);
+  border-color: var(--accent);
+}
 .detail-photo { width: 100%; max-width: 18rem; margin: 0 0 1.5rem; }
 /* Space, rather than rules, separates recipe sections. */
 .recipe-content h2 { color: var(--ink); font-size: 1rem; font-weight: 500; line-height: 1.5; margin: var(--section-gap) 0 0.6rem; }
@@ -223,4 +242,12 @@ button, select { cursor: pointer; }
 /* Respect reduced-motion preferences, even for small interaction transitions. */
 @media (prefers-reduced-motion: reduce) {
   :root { --interaction-duration: 0ms; }
+}
+@media print {
+  .skip-link, .site-footer, .page-navigation, .detail-photo, .print-button { display: none !important; }
+  .site-main, .recipe-detail { width: 100%; max-width: none; padding: 0; }
+  body { display: block; min-height: auto; color: black; font-size: 11pt; }
+  .recipe-title { font-size: 20pt; }
+  .recipe-content h2, .recipe-content h3 { break-after: avoid; }
+  .recipe-content li { break-inside: avoid; }
 }
