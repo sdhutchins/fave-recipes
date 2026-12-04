@@ -1,0 +1,8 @@
+{% if include.recipe.tags and include.recipe.tags.size > 0 %}
+  {% assign tag_limit = include.limit | default: include.recipe.tags.size %}
+  <ul class="recipe-tag-list{% if include.compact %} catalog-tag-list{% endif %}" aria-label="Tags for {{ include.recipe.title | escape }}">
+    {% for tag in include.recipe.tags limit: tag_limit %}
+      <li><a class="recipe-tag" href="{{ '/' | relative_url }}?tag={{ tag | url_encode }}">{{ tag | escape }}</a></li>
+    {% endfor %}
+  </ul>
+{% endif %}

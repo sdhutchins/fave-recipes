@@ -4,14 +4,64 @@ title: My Favorite Recipes
 permalink: /
 ---
 {% assign recipes = site.pages | where_exp: 'recipe', 'recipe.layout == "recipe"' | sort: 'title' %}
+{% assign categories = recipes | map: 'category' | uniq | sort %}
+{% comment %}Collect tags from the recipe pages so the filter stays in sync with the Markdown files.{% endcomment %}
+{% assign tag_names = '' | split: ',' %}
+{% for recipe in recipes %}
+  {% if recipe.tags %}
+    {% assign tag_names = tag_names | concat: recipe.tags %}
+  {% endif %}
+{% endfor %}
+{% assign tag_names = tag_names | uniq | sort %}
 <section class="catalog-heading" aria-labelledby="catalog-title">
   <h1 id="catalog-title">{{ site.title | escape }}</h1>
   <p>Recipes I keep coming back to, with notes on what I changed.</p>
 </section>
 
+<div class="recipe-controls" role="search" aria-label="Find a recipe" hidden>
+  <label class="search-field" for="recipe-search">
+    <span class="visually-hidden">Search recipes by name, tag, or ingredient</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+    <input type="search" id="recipe-search" placeholder="Search recipes or ingredients" autocomplete="off">
+  </label>
+  <label class="select-control" for="category-filter">
+    <span class="visually-hidden">Recipe category</span>
+    <select id="category-filter">
+      <option value="">All categories</option>
+      {% for category in categories %}
+        <option value="{{ category | escape }}">{{ category | escape }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label class="select-control" for="tag-filter">
+    <span class="visually-hidden">Recipe tag</span>
+    <select id="tag-filter">
+      <option value="">All tags</option>
+      {% for tag in tag_names %}
+        <option value="{{ tag | escape }}">{{ tag | escape }}</option>
+      {% endfor %}
+    </select>
+  </label>
+</div>
+
+<p class="visually-hidden" role="status" id="recipe-count">{{ recipes.size }} recipes</p>
+<div class="filter-summary" id="filter-summary" hidden>
+  <p id="visible-recipe-count" aria-hidden="true"></p>
+  <button class="clear-filters" type="button" id="clear-filters">Clear filters</button>
+</div>
+
 <div class="recipe-grid" id="recipe-grid">
   {% for recipe in recipes %}
-    <article class="recipe-card">
+    {% comment %}Index only the Ingredients section of the Markdown, not references in instructions or notes.{% endcomment %}
+    {% comment %}Normalize Markdown and already-rendered pages to HTML before extracting the section, regardless of Jekyll's page rendering order.{% endcomment %}
+    {% assign rendered_recipe = recipe.content | markdownify %}
+    {% assign ingredient_heading = '<h2 id="ingredients">Ingredients</h2>' %}
+    {% assign instruction_heading = '<h2 id="instructions">' %}
+    {% assign ingredient_text = '' %}
+    {% if rendered_recipe contains ingredient_heading and rendered_recipe contains instruction_heading %}
+      {% assign ingredient_text = rendered_recipe | split: ingredient_heading | last | split: instruction_heading | first | strip_html | normalize_whitespace %}
+    {% endif %}
+    <article class="recipe-card" data-category="{{ recipe.category | escape }}" data-tags="{{ recipe.tags | jsonify | escape }}" data-search="{{ recipe.title | escape }} {{ recipe.tags | join: ' ' | escape }} {{ ingredient_text | escape }}">
       <a href="{{ recipe.url | relative_url }}" class="recipe-card-link">
         <div class="recipe-card-body">
           <h2>{{ recipe.title | escape }}</h2>
@@ -24,6 +74,9 @@ permalink: /
           {% include recipe-photo.html recipe=recipe %}
         {% endif %}
       </a>
+      {% comment %}Keep tag links separate from the recipe link, so each is independently accessible.{% endcomment %}
+      {% include recipe-tags.html recipe=recipe limit=2 compact=true %}
     </article>
   {% endfor %}
 </div>
+<p id="empty-state" class="empty-state" hidden>No recipes match your search.</p>

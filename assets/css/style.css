@@ -29,6 +29,16 @@ button, input, select { font: inherit; color: inherit; }
 button, select { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .skip-link { position: absolute; top: 0.5rem; left: 0.5rem; padding: 0.6rem 1rem; background: white; z-index: 20; transform: translateY(-160%); }
 .skip-link:focus { transform: none; }
 
@@ -39,6 +49,25 @@ button, select { cursor: pointer; }
 .catalog-heading { padding-block: 2rem 2.25rem; }
 .catalog-heading h1 { color: var(--ink); font-size: var(--title-size); line-height: 1.4; font-weight: 500; margin: 0; }
 .catalog-heading p { margin: 0.75rem 0 0; max-width: 36rem; }
+
+.recipe-controls { display: flex; align-items: center; gap: 1.5rem; font-size: var(--metadata-size); }
+.search-field, .select-control { display: flex; align-items: center; min-height: 44px; border-bottom: 1px solid var(--control-border); background: transparent; transition: border-color var(--interaction-duration) ease; }
+.search-field:hover, .select-control:hover { border-color: var(--ink); }
+.search-field { gap: 0.5rem; flex: 1; min-width: 0; }
+.search-field svg { flex-shrink: 0; width: 16px; height: 16px; color: var(--body-text); }
+.search-field input { width: 100%; min-width: 0; border: 0; background: transparent; padding: 0.65rem 0; }
+.search-field:focus-within, .select-control:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
+.search-field input:focus-visible, .select-control select:focus-visible { outline: none; }
+.search-field input::placeholder { color: #6d625b; }
+.select-control { position: relative; }
+.select-control select { appearance: none; border: 0; border-radius: 0; background: transparent; padding: 0.65rem 1.5rem 0.65rem 0; width: 100%; min-width: 0; }
+.select-control::after { content: ''; position: absolute; right: 0.25rem; width: 0.4rem; height: 0.4rem; border-right: 1px solid var(--body-text); border-bottom: 1px solid var(--body-text); transform: translateY(-25%) rotate(45deg); pointer-events: none; }
+
+/* Only show result feedback and the reset action when a filter is active. */
+.filter-summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 0.75rem; font-size: var(--metadata-size); }
+.filter-summary p { margin: 0; }
+.clear-filters { border: 0; padding: 0; min-height: 44px; background: transparent; color: var(--accent); text-decoration: underline; text-underline-offset: 0.2em; }
+.filter-summary:not([hidden]) + .recipe-grid { margin-top: 1rem; }
 
 /* Give each entry a title and supporting line; whitespace separates entries without card chrome. */
 .recipe-grid { display: grid; gap: 1.25rem; margin-top: 2rem; }
@@ -95,6 +124,35 @@ button, select { cursor: pointer; }
 .recipe-summary-row .recipe-meta { margin: 0; }
 .recipe-taxonomy .recipe-category { margin: 0 0 0.25rem; }
 .recipe-content > h2:first-child { margin-top: 0; }
+.recipe-tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--body-font);
+  font-size: 0.8125rem;
+}
+.catalog-tag-list { margin-top: 0.5rem; }
+.recipe-tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.125rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  background: var(--photo-surface);
+  color: var(--accent);
+  text-decoration: none;
+  transition: background-color var(--interaction-duration) ease, border-color var(--interaction-duration) ease, color var(--interaction-duration) ease;
+}
+.recipe-tag:is(:hover, :focus-visible) {
+  background-color: var(--border);
+  border-color: var(--accent);
+  color: var(--ink);
+}
+.empty-state { font-size: 1rem; margin: 1.5rem 0; }
 /* Keep the footer in the reading column and separate it with whitespace, not a new navigation bar. */
 .site-footer {
   display: flex;
@@ -160,6 +218,7 @@ button, select { cursor: pointer; }
   .site-main { padding-top: 1.5rem; }
   .catalog-heading { padding-block: 1.5rem 2rem; }
   .recipe-title { font-size: 1.75rem; }
+  .recipe-controls { align-items: stretch; flex-direction: column; gap: 0.5rem; }
 }
 /* Respect reduced-motion preferences, even for small interaction transitions. */
 @media (prefers-reduced-motion: reduce) {
