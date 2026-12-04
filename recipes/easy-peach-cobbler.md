@@ -1,14 +1,10 @@
-# Easy Peach Cobbler  
-
-**By:** Southern Living (June 1997)  
-**Rating:** 4.5 stars (371 ratings, 313 reviews)  
-
-A timeless summer dessert with buttery batter and tender peaches baked to perfection. The lemon juice balances the sweetness of the fruit, and a scoop of vanilla ice cream makes it unforgettable.
-
-## Yield
-
-10 servings  
-
+---
+title: Easy Peach Cobbler
+description: "Tender peaches baked in a golden, buttery batter."
+category: "Desserts"
+tags: [Peaches, Baking, Summer, Adapted]
+yield: 10 servings
+---
 ## Ingredients
 
 - ½ cup unsalted butter  
@@ -39,3 +35,11 @@ Use fresh peaches for the best flavor.
 Compared with the current online recipe, this version includes vanilla extract in the batter, optional peach schnapps in the filling, and a cinnamon sugar topping.
 
 This cobbler is perfect for summer gatherings or casual cookouts. Top with whipped cream or vanilla ice cream for an ideal finish. Other fruits can be substituted based on the season.
+
+The lemon juice balances the sweetness of the fruit, and a scoop of vanilla ice cream makes it unforgettable.
+
+## Source
+
+**By:** Southern Living (June 1997)  
+**Original:** [Southern Living (current online version)](https://www.southernliving.com/recipes/fresh-peach-cobbler)  
+**Source rating:** 4.5 stars (371 ratings, 313 reviews)

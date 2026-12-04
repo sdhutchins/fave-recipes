@@ -1,19 +1,13 @@
-# Southern Pepper Sauce Recipe  
-
-**By:** Robyn Stone  
-**Rating:** 4.88 from 25 votes  
-
-This pepper sauce recipe is a Southern family favorite, perfect with cornbread, greens, or peas.
-
-It’s a staple you’ll reach for again and again.
-
-## Time
-
-**Prep Time:** 10 minutes  
-**Cook Time:** 10 minutes  
-**Total Time:** 20 minutes  
-**Servings:** 32 tablespoons  
-
+---
+title: Southern Pepper Sauce Recipe
+description: "A Southern family favorite for cornbread, greens, or peas."
+category: "Sauces & Condiments"
+tags: [Peppers, Vinegar, Southern]
+total_time: 20 minutes
+yield: 32 tablespoons
+prep_time: 10 minutes
+cook_time: 10 minutes
+---
 ## Ingredients
 
 - 1 cup distilled white vinegar  
@@ -34,6 +28,16 @@ It’s a staple you’ll reach for again and again.
 8. After 12 hours, test the seal by pressing the center of the lid. It should not pop back.  
    - If it does, refrigerate and use within a few weeks.  
 
+## Notes
+
+It’s a staple you’ll reach for again and again.
+
 ## Storage
 
-Store in a cool, dark pantry for up to 1 year.  
+Store in a cool, dark pantry for up to 1 year.
+
+## Source
+
+**By:** Robyn Stone  
+**Original:** [Add a Pinch](https://addapinch.com/southern-pepper-sauce-recipe/)  
+**Source rating:** 4.88 from 25 votes

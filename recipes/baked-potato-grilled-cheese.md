@@ -1,18 +1,15 @@
-# Baked Potato Grilled Cheese  
-
-**By:** bsinthekitchen  
-**Course:** Grilled Cheese  
-**Cuisine:** American  
-**Servings:** 1 person  
-
-A classic baked potato side dish reimagined as a rich, savory grilled cheese sandwich.
-
-## Time
-
-**Prep Time:** 5 minutes  
-**Cook Time:** 15 minutes  
-**Total Time:** 20 minutes  
-
+---
+title: Baked Potato Grilled Cheese
+description: "Crispy potato slices, bacon, sour cream, and chives in a buttery grilled cheese."
+category: "Main Dishes"
+tags: [Sandwiches, Comfort food, Adapted]
+total_time: 20 minutes
+yield: 1 serving
+course: "Grilled Cheese"
+cuisine: "American"
+prep_time: 5 minutes
+cook_time: 15 minutes
+---
 ## Ingredients
 
 - 2–3 strips of bacon  
@@ -42,3 +39,8 @@ I use muenster instead of cheddar for a creamier texture. Use whichever cheese y
 This version also uses Tony Chachere's seasoning on the potatoes.
 
 This one is a so fun to make.
+
+## Source
+
+**By:** bsinthekitchen  
+**Original:** [BS in the Kitchen](https://bsinthekitchen.com/baked-potato-grilled-cheese/)
