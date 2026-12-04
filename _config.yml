@@ -17,3 +17,4 @@ exclude:
   - templates
   - Gemfile
   - Gemfile.lock
+  - vendor/bundle
