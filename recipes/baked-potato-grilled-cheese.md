@@ -18,12 +18,11 @@ A classic baked potato side dish reimagined as a rich, savory grilled cheese san
 - 2–3 strips of bacon  
 - 4–5 slices of russet potato  
 - 2 tablespoons sour cream  
-- ½ cup shredded cheddar (or your favorite) cheese
+- 2 slices muenster cheese
 - 1 tablespoon green onions or chives  
 - 2 slices of crusty bread  
 - 2 tablespoons butter  
-- 1 dash garlic powder  
-- Salt and pepper to taste  
+- Tony Chachere's seasoning, to taste
 
 ## Instructions
 
@@ -32,10 +31,14 @@ A classic baked potato side dish reimagined as a rich, savory grilled cheese san
 3. In the same pan with bacon grease, fry potato slices until golden brown and crispy. Add more canola oil if needed. Season with Tony Chachere's. Remove and set aside.
 4. Butter the outside of both slices of bread.  
 5. Spread 1 tablespoon of sour cream on the inside of each slice.  
-6. On the bottom slice, layer ¼ cup of cheddar cheese, cooked potatoes, bacon, more sour cream if desired, chives, and the remaining ¼ cup of cheddar cheese.  
+6. On the bottom slice, layer one slice of muenster cheese, cooked potatoes, bacon, more sour cream if desired, chives, and the second slice of muenster cheese.  
 7. Place the second slice of bread on top, buttered side out.  
 8. Grill the sandwich in a non-stick pan over medium-low heat until the bread is golden brown and the cheese is melted.  
 
 ## Notes
 
-This one is a so fun to make. I often use muenster cheese instead of cheddar for a creamier texture!
+I use muenster instead of cheddar for a creamier texture. Use whichever cheese you prefer.
+
+This version also uses Tony Chachere's seasoning on the potatoes.
+
+This one is a so fun to make.
