@@ -1,7 +1,5 @@
 ---
 layout: default
-title: My Favorite Recipes
-permalink: /
 ---
 {% assign recipes = site.pages | where_exp: 'recipe', 'recipe.layout == "recipe"' | sort: 'title' %}
 {% assign categories = recipes | map: 'category' | uniq | sort %}
@@ -14,8 +12,8 @@ permalink: /
 {% endfor %}
 {% assign tag_names = tag_names | uniq | sort %}
 <section class="catalog-heading" aria-labelledby="catalog-title">
-  <h1 id="catalog-title">{{ site.title | escape }}</h1>
-  <p>Recipes I keep coming back to, with notes on what I changed.</p>
+  <h1 id="catalog-title">{{ page.title | escape }}</h1>
+  {{ content }}
 </section>
 
 <div class="recipe-controls" role="search" aria-label="Find a recipe" hidden>
