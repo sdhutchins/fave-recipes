@@ -17,7 +17,7 @@ cook_time: 1 hour
 
 ### Collard Greens
 
-- 2 bunches fresh collard greens  
+- 2 bunches fresh and pre-cut collard greens  
 - 1 tablespoon extra virgin olive oil  
 - 1 tablespoon minced garlic  
 - 4–5 cups chicken broth  
@@ -27,9 +27,6 @@ cook_time: 1 hour
 
 ## Instructions
 
-1. Remove the tough stems from the greens.  
-2. Soak the leaves in cool water with the vinegar and salt for 15–20 minutes. Drain and rinse thoroughly until free of grit.  
-3. Tear the leaves into bite-sized pieces.  
 4. Heat olive oil in a large pot and sauté the garlic until fragrant.  
 5. Add the broth and smoked meat; bring to a boil.  
 6. Add the greens, cover, and simmer for at least an hour, stirring periodically, until the greens are tender and the meat is fully cooked.  
