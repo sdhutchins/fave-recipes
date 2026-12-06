@@ -1,0 +1,15 @@
+---
+layout: default
+---
+<article class="about-content">
+  <nav class="page-navigation" aria-label="About navigation">
+    <a href="{{ '/' | relative_url }}"><span aria-hidden="true">←</span> All recipes</a>
+  </nav>
+  <header class="catalog-heading">
+    <h1>{{ page.heading | default: page.title | escape }}</h1>
+    <p>{{ page.intro | escape }}</p>
+  </header>
+  <div class="about-body">
+    {{ content }}
+  </div>
+</article>

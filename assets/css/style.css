@@ -222,14 +222,14 @@ button, select { cursor: pointer; }
 /* About uses the same reading grid, with paragraph-sized section headings. */
 .about-content { max-width: var(--content-width); }
 .about-content .catalog-heading { padding-top: 0; }
-.about-content section + section { margin-top: 1.75rem; }
 .about-content h2 {
   color: var(--ink);
   font-size: 1rem;
   font-weight: 500;
   margin: 0 0 0.25rem;
 }
-.about-content section p { margin: 0; }
+.about-body > h2:not(:first-child) { margin-top: 1.75rem; }
+.about-body p { margin: 0; }
 .about-content a { text-underline-offset: 0.2em; }
 
 @media (max-width: 560px) {
