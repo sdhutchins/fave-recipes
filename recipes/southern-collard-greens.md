@@ -10,13 +10,6 @@ cook_time: 1 hour 30 minutes to 2 hours
 ---
 ## Ingredients
 
-### Washing Solution
-
-- ½ cup distilled white vinegar  
-- 3 tablespoons salt  
-
-### Collard Greens
-
 - 2 bunches fresh and pre-cut collard greens  
 - 1 tablespoon extra virgin olive oil  
 - 1 tablespoon minced garlic  
