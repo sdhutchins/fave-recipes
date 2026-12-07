@@ -10,7 +10,7 @@ cook_time: 1 hour 30 minutes to 2 hours
 ---
 ## Ingredients
 
-- 2 bunches fresh and pre-cut collard greens  
+- 1 bag of fresh-cut collard greens  
 - 1 tablespoon extra virgin olive oil  
 - 1 tablespoon minced garlic  
 - 4–5 cups water, adding more if needed  
